@@ -42,6 +42,25 @@ function atualizarListaDeAmigos() {
         
     });
 
+}
+
+
+function sortearAmigo() {
+
+    if (amigos.length === 0) {
+        alert('Não é possivel realizar o sorteio, pois sua lista de amigos está vazia.');
+        console.log('a lista de amigos está vazia');
+        return;
+    }
+
+    let indexAleatorio = Math.floor((Math.random() * amigos.length));
+
+    let amigoSorteado = amigos[indexAleatorio];
+    
+    document.getElementById('resultado').innerHTML = amigoSorteado;
+
+    console.log(`o amigo sorteado foi ${amigoSorteado} do index ${indexAleatorio}`);
+
 
 }
 
