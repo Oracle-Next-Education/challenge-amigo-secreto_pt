@@ -1,14 +1,26 @@
-let friends = []
+let amigos = []
 
 function adicionarAmigo(){
-    let friend = document.getElementById('amigo')
-    if(!friend.value){
+    let amigo = document.getElementById('amigo')
+    if(!amigo.value){
         return alert("Por Favor, insira um nome!")
     }
 
-    friends.push(friend.value)
+    amigos.push(amigo.value)
 
-    friend.value = ''
+    amigo.value = ''
+    mostrarLista()
+}
+
+
+function mostrarLista(){
+    let amigodaLista = document.getElementById('listaAmigos')
+    amigodaLista.innerHTML = ''
+    amigos.forEach((amigo) => {
+        let mostrarAmigo = document.createElement('li')
+        mostrarAmigo.textContent = amigo
+        amigodaLista.appendChild(mostrarAmigo)
+    })
 }
 
 adicionarAmigo()
